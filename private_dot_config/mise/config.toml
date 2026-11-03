@@ -17,7 +17,6 @@ task = "latest"
 "github:pranshuparmar/witr" = "latest"
 python = "3.14.8"
 "npm:@deepseek-ai/dsh" = "v0.2.1-rc.2"
-duckdb = "latest"
 "github:scriptscat/sctl" = "latest"
 
 [tools."github:pnpm/pnpm"]

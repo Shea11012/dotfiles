@@ -1,7 +1,7 @@
 {
   "plugins": {
     "blink.cmp": {
-      "rev": "f50d952de478b554d89bcca058691a69cb5681dd",
+      "rev": "74ebcf9a2daffd3d2eaaf13fa384c5caf337056e",
       "src": "https://github.com/Saghen/blink.cmp"
     },
     "blink.lib": {
@@ -17,7 +17,7 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "acfc3b2702126209201ca8b38a105294fa2c1ddd",
+      "rev": "a03ad899bda446b5a81cfa99d8aeeb92241522f3",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nvim-treesitter": {
@@ -40,12 +40,8 @@
       "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
-    "yanky.nvim": {
-      "rev": "adcabd8512bead30184916fa9277e73c021ef099",
-      "src": "https://github.com/gbprod/yanky.nvim"
-    },
     "yazi.nvim": {
-      "rev": "0ad796edc00ccc072503499152aae4d4863850bb",
+      "rev": "5dbe3f15b7caa672b5ef777c74b36286f637ee35",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     }
   }
