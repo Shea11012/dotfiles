@@ -2,9 +2,6 @@
     name = "mxy"
     email = "mxyinvoker@gmail.com"
 
-[includeIf "gitdir:~/workspace/work/"]
-    path = ~/workspace/mxy/toolbox/git/.work.gitconfig
-
 [core]
     editor = nvim
     pager = delta
