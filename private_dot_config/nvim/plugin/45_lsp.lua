@@ -9,6 +9,7 @@ local servers = {
   basedpyright = "basedpyright",
   vtsls = "vtsls",
   jsonls = "json-lsp",
+  shuck = "shuck",
 }
 
 vim.diagnostic.config {

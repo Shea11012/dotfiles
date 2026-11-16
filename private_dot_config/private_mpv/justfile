@@ -1,11 +1,48 @@
 set windows-shell := ["C:/Program Files/Git/bin/bash.exe", "-uc"]
 
-install-uosc:
-    mkdir -p {tmp,script-opts,fonts}
-    xh -o ./tmp/uosc.zip  -d https://github.com/tomasklaen/uosc/releases/latest/download/uosc.zip
-    xh -o ./tmp/uosc.conf -d https://github.com/tomasklaen/uosc/releases/latest/download/uosc.conf
-    x uz ./tmp/uosc.zip tmp/uosc
-    cp tmp/uosc.conf script-opts/
-    cp -r tmp/uosc/fonts/* fonts/
-    cp -r ./tmp/uosc/scripts/ ./scripts/
-    rm -rf tmp
+# Install or update uosc while preserving existing settings.
+install-uosc: update
+
+# Update to the latest stable release (requires gh, curl, unzip, sha256sum).
+update:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for dependency in gh curl unzip sha256sum; do
+        command -v "$dependency" >/dev/null || { echo "Missing dependency: $dependency" >&2; exit 1; }
+    done
+    release=$(gh release view --repo tomasklaen/uosc --json tagName,assets --jq '.tagName as $tag | .assets[] | select(.name == "uosc.zip") | [$tag, .url, .digest] | @tsv')
+    IFS=$'\t' read -r version url digest <<< "$release"
+    [[ -n "$version" && "$url" == https://github.com/tomasklaen/uosc/releases/download/* && "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo 'Invalid release metadata' >&2; exit 1; }
+    stage=$(mktemp -d .uosc-update.XXXXXX)
+    trap 'rm -rf -- "$stage"' EXIT
+    curl --fail --location --retry 3 --connect-timeout 20 --max-time 300 --output "$stage/uosc.zip" "$url"
+    printf '%s  %s\n' "${digest#sha256:}" "$stage/uosc.zip" | sha256sum --check --status
+    unzip -q "$stage/uosc.zip" -d "$stage/unpacked"
+    test -s "$stage/unpacked/scripts/uosc/main.lua"
+    grep -Fq "local uosc_version = '$version'" "$stage/unpacked/scripts/uosc/main.lua"
+    test -s "$stage/unpacked/fonts/uosc_icons.otf"
+    test -s "$stage/unpacked/fonts/uosc_textures.ttf"
+    if [[ ! -e script-opts/uosc.conf ]]; then
+        curl --fail --location --retry 3 --connect-timeout 20 --max-time 120 --output "$stage/uosc.conf" "${url%/*}/uosc.conf"
+        test -s "$stage/uosc.conf"
+    fi
+    mkdir -p .uosc-backups scripts fonts script-opts
+    backup=$(mktemp -d ".uosc-backups/$(date +%Y%m%d-%H%M%S).XXXXXX")
+    mkdir -p "$backup/fonts"
+    for font in "$stage/unpacked/fonts/"*; do
+        if [[ -e "fonts/${font##*/}" ]]; then cp -a "fonts/${font##*/}" "$backup/fonts/"; fi
+    done
+    if [[ -e script-opts/uosc.conf ]]; then cp -a script-opts/uosc.conf "$backup/uosc.conf"; fi
+    if [[ -e scripts/uosc ]]; then cp -a scripts/uosc "$backup/uosc"; fi
+    cp -a "$stage/unpacked/fonts/." fonts/
+    if [[ -f "$stage/uosc.conf" ]]; then cp "$stage/uosc.conf" script-opts/uosc.conf; fi
+    if [[ -e scripts/uosc ]]; then mv scripts/uosc "$stage/previous-uosc"; fi
+    if ! mv "$stage/unpacked/scripts/uosc" scripts/uosc; then
+        if [[ -e "$stage/previous-uosc" ]]; then mv "$stage/previous-uosc" scripts/uosc; fi
+        exit 1
+    fi
+    if [[ -d scripts/scripts/uosc ]] && [[ -d "$backup/uosc" ]] && diff -qr "$backup/uosc" scripts/scripts/uosc >/dev/null; then
+        mv scripts/scripts/uosc "$backup/duplicate-uosc"
+        rmdir scripts/scripts 2>/dev/null || true
+    fi
+    printf 'Updated uosc to %s\nBackup: %s\nRestart mpv to load the update.\n' "$version" "$backup"

@@ -38,6 +38,7 @@ require("mini.clue").setup {
     { mode = "n", keys = "<C-w>" },
     { mode = "i", keys = "<C-x>" },
     { mode = "n", keys = "\\" },
+    { mode = "n", keys = "y" },
   },
   clues = {
     -- 自己的 group
