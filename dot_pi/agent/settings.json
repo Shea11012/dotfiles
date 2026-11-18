@@ -1,16 +1,16 @@
 {
-  "lastChangelogVersion": "1.5.0",
+  "lastChangelogVersion": "1.5.2",
   "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@juicesharp/rpiv-btw",
-    "npm:pi-web-access",
     "npm:pi-tool-display",
     "npm:@aliou/pi-guardrails",
     "npm:pi-atelier",
     "npm:pi-workspace-history",
-    "npm:billion-context-pi"
+    "npm:billion-context",
+    "npm:@tintinweb/pi-subagents"
   ],
   "defaultProvider": "magpie",
   "defaultModel": "api/gpt-6.1-sol",
@@ -21,11 +21,12 @@
   "theme": "dark",
   "workspaceHistory": {},
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-tool-display\",\"scope\":\"user\"}": "0.5.0",
-    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.22.0",
-    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.18.0",
-    "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.2"
+    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.23.0",
+    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.20.0",
+    "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.2",
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.25.0"
   },
   "subagents": {
     "agentOverrides": {

@@ -18,6 +18,8 @@ task = "latest"
 python = "3.14.8"
 "npm:@deepseek-ai/dsh" = "v0.2.1-rc.2"
 "github:scriptscat/sctl" = "latest"
+"npm:billion-context" = "latest"
+"github:can1357/oh-my-pi" = "latest"
 
 [tools."github:pnpm/pnpm"]
 version = "latest"

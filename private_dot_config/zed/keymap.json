@@ -22,7 +22,7 @@
     "context": "Editor && vim_mode == normal",
     "bindings": {
         "space w": "workspace::Save",
-        "space c": "pane::CloseActiveItem",
+        "space b d": "pane::CloseActiveItem",
     }
   }
 ]

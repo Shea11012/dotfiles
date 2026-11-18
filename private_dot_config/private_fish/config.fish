@@ -1,3 +1,5 @@
+# Disable x-cmd completion takeover; keep Fish native completions.
+set -g ___X_CMD_ADVISE_ACTIVATION_ON_NON_POSIX_SHELL 0
 test ! -e "$HOME/.x-cmd.root/local/data/fish/rc.fish" || source "$HOME/.x-cmd.root/local/data/fish/rc.fish" # boot up x-cmd.
 if not status is-interactive
   return

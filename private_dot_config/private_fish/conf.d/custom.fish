@@ -11,12 +11,39 @@ function paru_clean -d "clean unused package"
 end
 
 function update_mirrors -d "update arch and archlinuxcn mirrors"
-    set tmpfile (mktemp)
-    rate-mirrors --disable-comments-in-file --save=$tmpfile arch 
-    sudo mv $tmpfile /etc/pacman.d/mirrorlist
-    set tmpfile (mktemp)
-    rate-mirrors --disable-comments-in-file --save=$tmpfile archlinuxcn
-    sudo mv $tmpfile /etc/pacman.d/archlinuxcn-mirrorlist
+    set -l tmpdir (mktemp -d); or return 1
+    set -l repos arch archlinuxcn
+    set -l lists mirrorlist archlinuxcn-mirrorlist
+
+    for repo in $repos
+        command rate-mirrors --entry-country CN --disable-comments-in-file \
+            --disable-untested-fallback --save="$tmpdir/$repo" $repo
+
+        if test $status -ne 0; or not command grep -Eq \
+                '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https?://[^[:space:]]+' "$tmpdir/$repo"
+            echo "生成 $repo 镜像列表失败，保留原配置。" >&2
+            command rm -rf -- "$tmpdir"
+            return 1
+        end
+    end
+
+    sudo -v; or begin
+        command rm -rf -- "$tmpdir"
+        return 1
+    end
+
+    for i in 1 2
+        sudo install -o root -g root -m 0644 -b -- \
+            "$tmpdir/$repos[$i]" "/etc/pacman.d/$lists[$i]"
+        or begin
+            echo "写入 $lists[$i] 失败，请检查权限及备份。" >&2
+            command rm -rf -- "$tmpdir"
+            return 1
+        end
+    end
+
+    command rm -rf -- "$tmpdir"
+    echo "镜像列表已更新，旧文件已备份。"
 end
 
 # check last system update
