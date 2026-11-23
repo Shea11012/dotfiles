@@ -39,16 +39,9 @@ buf completion fish | source
 herdr completion fish | source
 # 新版本管理工具
 jj util completion fish | source
-# zellij
-zellij setup --generate-completion fish | source
 
 # go-task
 task --completion fish | source
-
-# ${UserConfigDir}/fish/config.fish
-# set -Ux CARAPACE_BRIDGES 'zsh,fish,bash,inshellisense'
-# carapace _carapace fish | source
-
 
 # moonbit
 fish_add_path "$HOME/.moon/bin"

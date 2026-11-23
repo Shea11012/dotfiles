@@ -1,6 +1,5 @@
 {
   "lastChangelogVersion": "1.5.2",
-  "defaultThinkingLevel": "high",
   "hideThinkingBlock": false,
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",

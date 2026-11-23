@@ -65,36 +65,3 @@ now_if_args(function()
     zen = { enabled = false },
   }
 end)
-
--- format
-later(function()
-  add { gh "stevearc/conform.nvim" }
-
-  require("conform").setup {
-    default_format_opts = {
-      -- Allow formatting from LSP server if no dedicated formatter is available
-      lsp_format = "fallback",
-    },
-    formatters = {
-      biome = {
-        -- Keep Biome defaults when no project config exists, independent of buffer options.
-        args = { "format", "--stdin-file-path", "$FILENAME" },
-      },
-    },
-    -- Map of filetype to formatters
-    formatters_by_ft = {
-      javascript = { "biome" },
-      javascriptreact = { "biome" },
-      typescript = { "biome" },
-      typescriptreact = { "biome" },
-      json = { "biome" },
-      jsonc = { "biome" },
-      lua = { "stylua" },
-      python = { "ruff_format" },
-    },
-    format_on_save = {
-      timeout_ms = 500,
-      lsp_format = "fallback",
-    },
-  }
-end)
