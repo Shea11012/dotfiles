@@ -2,6 +2,16 @@ local add = vim.pack.add
 local now_if_args, later, on_filetype = Config.now_if_args, Config.later, Config.on_filetype
 local gh = function(p) return "https://github.com/" .. p end
 
+-- 按键提示：内置预设包含操作符、移动和文本对象。
+add { gh "folke/which-key.nvim" }
+require("which-key").setup {
+  delay = 300,
+  spec = {
+    { "<Leader>l", group = "LSP" },
+    { "<Leader>f", group = "Picker" },
+  },
+}
+
 later(function() require("im-switch").setup() end)
 
 now_if_args(function()

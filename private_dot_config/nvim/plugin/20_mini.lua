@@ -29,31 +29,6 @@ require("mini.surround").setup()
 -- 与 0.12 的 ui2 兼容（它只管补全，不管 cmdline 外观）
 require("mini.cmdline").setup()
 
--- 按键提示（代替 which-key）：需要显式 triggers 才会弹窗
-require("mini.clue").setup {
-  triggers = {
-    { mode = { "n", "x" }, keys = "<Leader>" },
-    { mode = { "n", "x" }, keys = "g" },
-    { mode = { "n", "x" }, keys = "z" },
-    { mode = "n", keys = "<C-w>" },
-    { mode = "i", keys = "<C-x>" },
-    { mode = "n", keys = "\\" },
-    { mode = "n", keys = "y" },
-  },
-  clues = {
-    -- 自己的 group
-    { mode = "n", keys = "<Leader>l", desc = "+LSP" },
-    { mode = "n", keys = "<Leader>f", desc = "+Picker" },
-    -- 内置常见键的提示集
-    require("mini.clue").gen_clues.g(),
-    require("mini.clue").gen_clues.z(),
-    require("mini.clue").gen_clues.windows(),
-    require("mini.clue").gen_clues.registers(),
-    require("mini.clue").gen_clues.marks(),
-  },
-  window = { delay = 300 },
-}
-
 -- picker 交给 snacks.nvim（它同时接管 vim.ui.select）；mini.pick/mini.extra 不再启用
 
 require("mini.statuscolumn").setup()
