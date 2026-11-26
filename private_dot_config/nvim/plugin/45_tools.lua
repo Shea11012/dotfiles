@@ -44,7 +44,7 @@ later(function()
     default_format_opts = { lsp_format = "fallback" },
     formatters = formatters,
     formatters_by_ft = tools.format.by_ft,
-    format_on_save = { timeout_ms = 500, lsp_format = "fallback" },
+    -- 小改动不自动格式化整个文件；使用 <Leader>lf 手动格式化。
   }
 
   local registry = require "mason-registry"

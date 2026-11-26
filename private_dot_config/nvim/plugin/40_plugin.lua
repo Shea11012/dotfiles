@@ -8,7 +8,9 @@ require("which-key").setup {
   delay = 300,
   spec = {
     { "<Leader>l", group = "LSP" },
-    { "<Leader>f", group = "Picker" },
+    { "<Leader>f", group = "Files / Picker" },
+    { "<Leader>w", group = "Window" },
+    { "<Leader>t", group = "Terminal" },
   },
 }
 
@@ -26,7 +28,7 @@ end)
 
 -- completion
 now_if_args(function()
-  add { gh "Saghen/blink.lib", gh "Saghen/blink.cmp" }
+  add { gh "Saghen/blink.lib", gh "Saghen/blink.cmp", gh "rafamadriz/friendly-snippets" }
 
   local cmp = require "blink.cmp"
 
@@ -50,13 +52,13 @@ now_if_args(function()
   vim.lsp.config("*", { capabilities = cmp.get_lsp_capabilities() })
 end)
 
--- picker
+-- picker / terminal
 now_if_args(function()
   add { gh "folke/snacks.nvim" }
 
   require("snacks").setup {
     picker = { enabled = true },
-    -- 只启用 picker，其余模块全部关掉
+    -- 只启用 picker 和 terminal，其余模块全部关掉
     bigfile = { enabled = false },
     explorer = { enabled = false },
     git = { enabled = false },
@@ -70,7 +72,7 @@ now_if_args(function()
     scope = { enabled = false },
     scratch = { enabled = false },
     statuscolumn = { enabled = false },
-    terminal = { enabled = false },
+    terminal = { enabled = true },
     words = { enabled = false },
     zen = { enabled = false },
   }

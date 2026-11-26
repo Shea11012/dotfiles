@@ -3,12 +3,23 @@ local nmap_leader = function(suffix, rhs, desc) vim.keymap.set("n", "<Leader>" .
 nmap_leader("-", "<cmd>Yazi<cr>", "Open yazi at current file")
 
 -- 文件/buffer
-nmap_leader("w", "<cmd>write<cr>", "Save file")
+nmap_leader("fs", "<cmd>write<cr>", "Save file")
+nmap_leader("fe", "<cmd>checktime<cr>", "File: check external changes")
 nmap_leader("q", "<cmd>quit<cr>", "quit")
+
+-- 窗口管理（Ctrl+h/j/k/l 切换、Ctrl+方向键调整大小由 mini.basics 提供）
+nmap_leader("wv", "<cmd>vsplit<cr>", "Window: vertical split")
+nmap_leader("ws", "<cmd>split<cr>", "Window: horizontal split")
+nmap_leader("wc", "<cmd>close<cr>", "Window: close")
+nmap_leader("wo", "<cmd>only<cr>", "Window: only")
+nmap_leader("w=", "<C-w>=", "Window: equal size")
 
 vim.keymap.set("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Buffer: previous" })
 vim.keymap.set("n", "<S-l>", "<cmd>bnext<cr>", { desc = "Buffer: next" })
 nmap_leader("bd", function() require("mini.bufremove").delete(0, false) end, "Buffer: delete current")
+
+-- 终端使用 Neovim 当前工作目录；终端内连按 Esc 回到普通模式。
+nmap_leader("tt", function() require("snacks").terminal.toggle() end, "Terminal: toggle")
 
 -- lsp（gd / grn / gra / grr / gri / K / gO 用 Neovim 0.11+ 的内置默认）
 local picker = function(name, opts)

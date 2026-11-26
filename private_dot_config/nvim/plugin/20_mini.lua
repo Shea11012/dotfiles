@@ -2,6 +2,9 @@ require("mini.basics").setup {
   options = {
     extra_ui = true,
   },
+  mappings = {
+    windows = true,
+  },
 }
 
 require("mini.icons").setup()
