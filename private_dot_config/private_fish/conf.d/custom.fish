@@ -1,13 +1,25 @@
-# Update aur package by select
-function paru_update -d "update specify package"
-    paru -Qauq | fzf -m | xargs -ro paru -S
+function paru_update -d "Select AUR packages to upgrade"
+    set -l upgrades (command paru -Qauq)
+    or return $status
+    set -q upgrades[1]; or return 0
+
+    set -l selected (printf '%s\n' $upgrades | command fzf --multi)
+    set -l selection_status $status
+    switch $selection_status
+        case 0
+            set -q selected[1]; or return 0
+            command paru -Sa -- $selected
+        case 1 130
+            return 0
+        case '*'
+            return $selection_status
+    end
 end
 
-# Clean unused package
-function paru_clean -d "clean unused package"
-    paru -Rns (paru -Qqdt)
-    sudo paccache -rk3
-    paru -Sc --noconfirm
+function paru_clean -d "Remove unused dependencies and clean package caches"
+    command paru -cns; or return $status
+    command sudo paccache -rk3; or return $status
+    command paru -Sca --noconfirm
 end
 
 function update_mirrors -d "update arch and archlinuxcn mirrors"

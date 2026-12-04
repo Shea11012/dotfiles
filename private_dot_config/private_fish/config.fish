@@ -1,8 +1,20 @@
-# Disable x-cmd completion takeover; keep Fish native completions.
+# Skip x-cmd's shared completion cache so it cannot override Fish completions.
 set -g ___X_CMD_ADVISE_ACTIVATION_ON_NON_POSIX_SHELL 0
 test ! -e "$HOME/.x-cmd.root/local/data/fish/rc.fish" || source "$HOME/.x-cmd.root/local/data/fish/rc.fish" # boot up x-cmd.
 if not status is-interactive
   return
+end
+
+if functions -q x
+  # Load x-cmd completions in this Fish session using its built-in x-only mode.
+  set -lx ___X_CMD_ADVISE_AUTOLOAD_MODE x
+  x advise complete fish code | source
+
+  set -l x_cmd_shortcuts "$HOME/.x-cmd.root/local/cache/shortcut/compile/shortcut.fish"
+  if test -r "$x_cmd_shortcuts"
+    set -l ___X_CMD_ADVISE_ACTIVATION_ON_NON_POSIX_SHELL 1
+    source "$x_cmd_shortcuts"
+  end
 end
 
 if not functions -q fisher

@@ -9,7 +9,7 @@ layers:
   - name: initial
     bindings:
       # toggle mouse layer with left Alt
-      f+j: layer mouse
+      leftalt+m: layer mouse
       capslock: esc
   # a layer for mouse movement
   - name: mouse

@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.7.0",
   "hideThinkingBlock": false,
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
@@ -12,7 +12,7 @@
     "npm:@tintinweb/pi-subagents"
   ],
   "defaultProvider": "magpie",
-  "defaultModel": "api/gpt-6.1-sol",
+  "defaultModel": "api/gpt-6.2-sol",
   "defaultTools": [
     "+codemode"
   ],
@@ -22,9 +22,9 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-tool-display\",\"scope\":\"user\"}": "0.5.0",
-    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.0",
-    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.21.0",
-    "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.2",
+    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.24.1",
+    "{\"source\":\"npm:pi-atelier\",\"scope\":\"user\"}": "0.22.0",
+    "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.3",
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
   },
   "subagents": {

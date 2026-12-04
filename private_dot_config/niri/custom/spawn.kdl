@@ -1,2 +1,1 @@
-spawn-at-startup "kdeconnectd"
 spawn-at-startup "bash" "-c" "wl-paste --watch cliphist store &"
