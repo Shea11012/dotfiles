@@ -2,6 +2,8 @@
 
 使用chezmoi管理dotfiles
 
+在本机检查差异、收回改动或应用配置前，先读 [Workspace Hub 的同步约定](/home/mxy/workspace-hub/wiki/projects/chezmoi.md#同步约定)。
+
 # chezmoi 使用
 
 `chezmoi init {git-url}`：初始化一个chezmoi仓库，如果已经有了仓库，则将git地址填入会自动pull下来
