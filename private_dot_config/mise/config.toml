@@ -8,7 +8,7 @@ biome = "latest"
 buf = "latest"
 task = "latest"
 "github:pressly/goose" = "latest"
-"npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:@earendil-works/pi-coding-agent" = { version = "latest", minimum_release_age = "0s" }
 "pipx:ruff" = "latest"
 "github:tree-sitter/tree-sitter" = "latest"
 "github:pranshuparmar/witr" = "latest"
@@ -16,9 +16,10 @@ python = "3.14.8"
 "npm:@deepseek-ai/dsh" = "v0.2.2-rc.5"
 "github:scriptscat/sctl" = "latest"
 "npm:billion-context" = "latest"
-"github:can1357/oh-my-pi" = "latest"
+"github:can1357/oh-my-pi" = { version = "latest", minimum_release_age = "0s" }
 "pypi:cli-anything-hub" = "latest"
 "github:espadat-studio/dublette" = "latest"
+"npm:context-mode" = "latest"
 
 [tools."github:pnpm/pnpm"]
 version = "latest"
@@ -38,8 +39,4 @@ uv_venv_auto = "source"
 package_manager = "npm"
 
 [env]
-_.file = [
-    '~/.envs/third-party.toml',
-    '~/.envs/vpn.toml',
-    { path = "~/.envs/ai-api-key.json", redact = true }
-]
+_.file = ["~/.envs/third-party.toml", "~/.envs/vpn.toml", { path = "~/.envs/ai-api-key.json", redact = true }]
