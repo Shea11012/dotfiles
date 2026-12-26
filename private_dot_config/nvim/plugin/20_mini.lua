@@ -7,6 +7,9 @@ require("mini.basics").setup {
   },
 }
 
+-- Keep floating windows opaque despite mini.basics' extra_ui defaults.
+vim.o.winblend = 0
+
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
 Config.later(MiniIcons.tweak_lsp_kind)

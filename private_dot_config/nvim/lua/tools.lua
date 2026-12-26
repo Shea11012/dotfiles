@@ -9,6 +9,7 @@ return {
     vtsls = { mason = "vtsls" },
     jsonls = { mason = "json-lsp" },
     shuck = { mason = "shuck" },
+    tombi = { mason = "tombi" },
   },
 
   format = {
@@ -24,6 +25,7 @@ return {
       stylua = { mason = "stylua" },
       ruff_format = { mason = "ruff" },
       kdlfmt = { mason = "kdlfmt" },
+      tombi = { mason = "tombi" },
     },
     by_ft = {
       javascript = { "biome" },
@@ -35,6 +37,7 @@ return {
       lua = { "stylua" },
       python = { "ruff_format" },
       kdl = { "kdlfmt" },
+      toml = { "tombi" },
     },
   },
 }

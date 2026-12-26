@@ -77,3 +77,16 @@ now_if_args(function()
     zen = { enabled = false },
   }
 end)
+
+-- HTTP Client: load after blink.cmp and snacks.nvim.
+now_if_args(function()
+  -- Configure keymaps before the plugin attaches to existing HTTP buffers.
+  add({ gh "poste-nvim/poste-http.nvim" }, { load = false })
+  require("poste-http").setup {
+    keymaps = {
+      -- Replace the default <leader>l in after/ftplugin/poste_http.lua.
+      http_source = { show_history = false },
+    },
+  }
+  vim.cmd.packadd "poste-http.nvim"
+end)

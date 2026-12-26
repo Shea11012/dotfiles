@@ -1,14 +1,9 @@
 [mgr]
 prepend_keymap = [
     { on = "y", run = [ "yank"]},
-    { on = ["M","l"], run = "plugin mount", desc = "挂载本地硬盘"},
-    { on = ["M","m",], run = "plugin gvfs -- select-then-mount --jump", desc = "选择设备并挂载并跳转" },
-    { on = ["M","R",], run = "plugin gvfs -- remount-current-cwd-device", desc = "重新挂载当前目录的设备" },
-    { on = ["M","u",], run = "plugin gvfs -- select-then-unmount --eject", desc = "卸载并弹出设备" },
-    { on = ["M","U",], run = "plugin gvfs -- select-then-unmount --eject --force", desc = "强制卸载并弹出设备" },
-    { on = ["M","a",], run = "plugin gvfs -- add-mount", desc = "添加挂载 URI" },
-    { on = ["M","e",], run = "plugin gvfs -- edit-mount", desc = "编辑挂载 URI" },
-    { on = ["M","r",], run = "plugin gvfs -- remove-mount", desc = "移除挂载 URI" },
-    { on = [ "g", "m" ], run = "plugin gvfs -- jump-to-device --automount", desc = "跳转到选定的设备挂载点" },
-    { on = ["m","d"] ,run = "shell -- mpv %d", desc = "播放当前文件夹"},
+    { on = ["M", "l"], run = "plugin mount", desc = "打开设备挂载菜单" },
+    { on = ["'","m"] ,run = "shell -- mpv %d", desc = "播放当前文件夹视频"},
+    { on = ["'", "p"], run = "shell -- imageglass %d", desc="浏览当前文件夹内的图片"},
+    { on = ["'","e"], run = "shell -- stegoman extract %s", desc="反隐写"},
+    { on = ["'","d"], run = "shell --block -- dublette %d", desc= "去重图片视频"}
 ]

@@ -5,9 +5,9 @@ ratio = [1,3,5]
 
 [opener]
 web_browser = [
-    { run = 'open "$@"', desc = "Open in Browser", for = "macos" },
-    { run = 'xdg-open "$@"', desc = "Open in Browser", for = "linux" },
-    { run = 'start "" "$@"', desc = "Open in Browser", for = "windows" }
+    { run = 'open "%s"', desc = "Open in Browser", for = "macos" },
+    { run = 'xdg-open "%s"', desc = "Open in Browser", for = "linux" },
+    { run = 'start "" "%s"', desc = "Open in Browser", for = "windows" }
 ]
 
 [open]
