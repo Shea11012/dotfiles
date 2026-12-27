@@ -98,7 +98,7 @@ local config = {
 		"Twemoji",
 	}),
 
-	font_size = {{ (index .terminalFontSize .chezmoi.hostname).wezterm }},
+	font_size = {{ (default .terminalFontSize.default (index .terminalFontSize .chezmoi.hostname)).wezterm }},
 
 	-- freetype_load_target = "Mono",
 

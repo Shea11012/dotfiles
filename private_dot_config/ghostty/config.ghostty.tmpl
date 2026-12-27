@@ -1,4 +1,4 @@
-font-size = {{ (index .terminalFontSize .chezmoi.hostname).ghostty }}
+font-size = {{ (default .terminalFontSize.default (index .terminalFontSize .chezmoi.hostname)).ghostty }}
 
 theme="Catppuccin Mocha"
 

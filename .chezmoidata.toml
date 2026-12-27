@@ -1,4 +1,9 @@
-[terminalFontSize.home-laptop]
+[terminalFontSize.default]
+wezterm = 16
+alacritty = 14
+ghostty = 14
+
+[terminalFontSize.y7000p]
 wezterm = 16
 alacritty = 14
 ghostty = 14
