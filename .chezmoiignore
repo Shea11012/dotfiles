@@ -4,3 +4,9 @@ README.md
 .config/nushell/history.txt
 lazy-lock.json
 packages.txt
+{{ if ne .chezmoi.hostname "myarch" }}
+.config/fnox/restic-myarch
+{{ end }}
+{{ if ne .chezmoi.hostname "y7000p" }}
+.config/fnox/restic-y7000p
+{{ end }}
