@@ -15,11 +15,6 @@ Host xiaomi-15
   Port 8022
   IdentityFile ~/.ssh/id_ed25519
 
-Host arch-gem12
-  HostName 192.168.0.107
-  User mxy
-  IdentityFile ~/.ssh/id_ecdsa
-
 Host tx
   HostName 118.195.128.168
   User ubuntu
