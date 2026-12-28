@@ -40,4 +40,4 @@ uv_venv_auto = "source"
 package_manager = "npm"
 
 [env]
-_.file = ["~/.envs/third-party.toml", "~/.envs/vpn.toml", { path = "~/.envs/ai-api-key.json", redact = true }]
+_.file = ["~/.envs/vpn.toml", { path = "~/.envs/ai-api-key.json", redact = true }]
